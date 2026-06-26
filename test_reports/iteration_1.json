@@ -1,0 +1,45 @@
+{
+  "summary": "Tested Continuum landing page: backend POST/GET /api/demo-requests + frontend (hero/how/features/showcase/marquee/faq/footer-form). 6/8 backend tests pass; both failures point to the same real bug: API responses return Mongo's '_id' instead of 'id'. All frontend flows pass: CTAs smooth-scroll to the form, validation toast shows for empty submit, valid submit POSTs to /api/demo-requests (200) and renders form-success + success toast, and FAQ accordion expands. End-to-end integration is functional.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "GET/POST /api/demo-requests",
+        "issue": "Responses serialize Mongo's '_id' (e.g. '6a3edb366a094124e5609d47') instead of the documented 'id' field. Root cause: DemoRequest.id uses Field(alias='_id') and FastAPI defaults response_model_by_alias=True, so the alias is emitted. The id value is just the ObjectId hex string (no clean UUID). Frontend currently does not read the response body so the demo flow still works, but the API contract is wrong and violates the project rule 'always exclude MongoDB ObjectId _id'.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_demo_requests.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix DemoRequest response shape so it returns 'id' (not '_id'). Options: (a) add `response_model_by_alias=False` on the two routes, (b) drop the alias and assign id manually before returning, or (c) use a dedicated response model without alias. Recommended: generate a UUID id at creation time and store it as a plain string field 'id' (not aliased to _id), so the public API never leaks ObjectId mechanics."
+  ],
+  "critical_code_review_comments": [
+    "server.py: DemoRequest extends BaseDocument which aliases id to '_id'. Combined with FastAPI's default response_model_by_alias=True, all responses leak '_id'. This is the root cause of both failing backend tests.",
+    "server.py: insert_one is called, then doc.id = str(res.inserted_id). Because doc.to_mongo() pops '_id', Mongo generates its own ObjectId and that value is then mirrored back into the Pydantic doc — fine, but the 'id' field is therefore an ObjectId hex string, not a stable app-level UUID. Recommend generating UUIDs at app layer.",
+    "server.py: load_dotenv timing is fine, but CORS allow_credentials=True with allow_origins='*' is invalid per CORS spec (browsers will reject). Either pin origins or set allow_credentials=False.",
+    "Landing.jsx is 740+ lines in a single file — consider splitting into /components (Nav, Hero, HowItWorks, Features, Showcase, Marquee, FAQ, FooterCapture) for maintainability.",
+    "FooterCapture: 'formRef' prop is destructured but never passed by parent (<FooterCapture /> in Landing). Dead prop — safe to remove. Scroll-to-form already uses getElementById('request-demo'), so no functional impact."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_demo_requests.py (new)"
+  ],
+  "success_rate": {
+    "backend": "75% (6/8 pytest cases — 2 failures are the same _id bug)",
+    "frontend": "100% (all critical flows, data-testids, CTAs, form submit, FAQ accordion verified)"
+  },
+  "test_credentials": "N/A (no auth)",
+  "seed_data_creation": "Test records prefixed with 'TEST_' inserted into db.demo_requests via the public API (test_jane@example.com, test_min@example.com, test_playwright@example.com, plus timestamped entry).",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests live at /app/backend/tests/test_demo_requests.py. Run: pytest /app/backend/tests/test_demo_requests.py -v. The two failing tests verify (a) response contains 'id' (string), and (b) GET list does NOT contain '_id'. They will pass once main agent fixes the alias/by_alias issue. Frontend integration is verified end-to-end against the external REACT_APP_BACKEND_URL; the form does NOT depend on the response body, so the _id bug does not visibly break the UI flow.",
+  "rca of the issue": "Both backend failures share one root cause. DemoRequest inherits BaseDocument which declares `id: Optional[PyObjectId] = Field(default=None, alias='_id')`. FastAPI's default behavior for response_model is `response_model_by_alias=True`, so the serialized response emits the alias '_id' rather than 'id'. Reproduction: `curl -s -X POST $REACT_APP_BACKEND_URL/api/demo-requests -H 'Content-Type: application/json' -d '{\"name\":\"x\",\"email\":\"x@y.com\"}'` returns `{\"_id\": \"<hex>\", \"name\": ...}`. Mitigation: set `response_model_by_alias=False` on the two demo-request routes, OR replace the aliased id with a non-aliased UUID string field. Recommended long-term fix: store `id: str = Field(default_factory=lambda: str(uuid.uuid4()))` directly in the document and stop aliasing to '_id', so ObjectId never leaks to clients."
+}
