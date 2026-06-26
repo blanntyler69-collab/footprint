@@ -1,0 +1,57 @@
+{
+  "summary": "Phase-2 Continuum end-to-end testing. Backend pytest suite (17/17 passing) covers auth (register, login, me, logout, duplicate, invalid), scan (anonymous + deterministic + public GET + 404), saved scans (auth-gated), and content (public GET + admin PUT + 401/403 gates). Frontend Playwright (9/9 critical flows passing): landing hero scan input + 3 pricing tiers + FAQ accordion, hero scan navigates to /results/:id with FootprintReport and anon save CTA, signup -> /dashboard, dashboard scan persists and renders, non-admin /admin redirects to /dashboard, logout protected-route redirect, admin /admin opens, hero badge edited via admin-save-button and restored. Public content verified restored to defaults after testing (hero.badge='Private beta · 2026', 3 tiers, 4 faqs).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "GET /api/content",
+        "issue": "Response includes Mongo-internal field 'key': 'site' (cosmetic, not a leak of _id). Consider stripping it in serializer for a cleaner public API."
+      },
+      {
+        "endpoint": "POST /api/scan",
+        "issue": "Anonymous scans are persisted to db.scans with user_id=null. Fine for shareable result links, but worth a TTL/cleanup policy to bound growth."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Results (anonymous)",
+        "issues": [
+          "results-save-cta card is shown even after Save my footprint signup -- the page does not auto-refresh data on user change; minor UX, not blocking."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_continuum_api.py",
+    "/app/backend/tests/test_demo_requests.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional) Strip the 'key' field from GET /api/content response for a cleaner public payload.",
+    "(Optional) Add periodic cleanup or TTL index for anonymous scans (user_id is null) to bound db.scans growth.",
+    "(Optional carryover from iteration 1) DemoRequest endpoints still return Mongo '_id' instead of 'id' — see iteration_1 RCA. Not in this phase's scope but still open."
+  ],
+  "critical_code_review_comments": [
+    "server.py @startup: when seeding admin and an existing admin has a different password, the code re-hashes and updates but does NOT invalidate existing sessions in db.user_sessions. Acceptable for now, but on rotation old cookies remain valid.",
+    "server.py /api/scan persists every anonymous scan with user_id=null; consider rate-limiting and bounding by IP/email since this is a public unauthenticated write endpoint (potential DoS / db bloat vector).",
+    "server.py CORS uses FRONTEND_URL only; if multiple preview/production origins are needed, this needs to be a list. Currently fine for the single REACT_APP_BACKEND_URL preview origin.",
+    "Results.jsx: does not re-fetch when 'user' transitions from anonymous -> logged in; the 'Save my footprint' CTA stays visible until the page is reloaded. Minor.",
+    "Landing.jsx is now ~600 lines; consider extracting Nav, Hero, Pricing, FAQ, FooterCapture into /components for maintainability."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_continuum_api.py (new)"
+  ],
+  "success_rate": {
+    "backend": "100% (17/17 pytest cases)",
+    "frontend": "100% (9/9 critical flows)"
+  },
+  "test_credentials": "Admin admin@continuum.io / Continuum#Admin2026 verified working. Fresh test users created during run (e2e_*@example.com).",
+  "seed_data_creation": "Test users created (test_reg_*, test_login_*, test_dup_*, e2e_* @example.com) and TEST scans persisted with email like test_scan_*@example.com / hero_*@example.com / dash_*@example.com. Site content was mutated once and RESTORED to original snapshot; verified via public GET /api/content (hero.badge='Private beta · 2026', 3 tiers, 4 faqs).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression suite: pytest /app/backend/tests/test_continuum_api.py -v (17 cases). It uses REACT_APP_BACKEND_URL env (read from /app/frontend/.env). Important: pydantic EmailStr rejects reserved TLDs (.test, .invalid) — use @example.com for test emails. Frontend critical flows verified via Playwright on the external preview URL with withCredentials cookies. Public site content is in default state; safe to re-run admin content tests as long as you snapshot+restore."
+}
