@@ -69,7 +69,7 @@ async def root():
     return {"message": "Continuum API"}
 
 
-@api_router.post("/demo-requests", response_model=DemoRequest)
+@api_router.post("/demo-requests", response_model=DemoRequest, response_model_by_alias=False)
 async def create_demo_request(payload: DemoRequestCreate):
     doc = DemoRequest(**payload.model_dump())
     res = await db.demo_requests.insert_one(doc.to_mongo())
@@ -77,7 +77,7 @@ async def create_demo_request(payload: DemoRequestCreate):
     return doc
 
 
-@api_router.get("/demo-requests", response_model=List[DemoRequest])
+@api_router.get("/demo-requests", response_model=List[DemoRequest], response_model_by_alias=False)
 async def list_demo_requests():
     docs = await db.demo_requests.find().sort("created_at", -1).to_list(1000)
     return [DemoRequest.from_mongo(d) for d in docs]

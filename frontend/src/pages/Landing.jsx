@@ -554,7 +554,7 @@ function FAQ() {
   );
 }
 
-function FooterCapture({ formRef }) {
+function FooterCapture() {
   const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
@@ -581,7 +581,6 @@ function FooterCapture({ formRef }) {
 
   return (
     <footer
-      ref={formRef}
       id="request-demo"
       className="relative bg-ink text-paper pt-24 md:pt-32 pb-12"
     >
