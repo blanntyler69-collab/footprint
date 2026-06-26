@@ -1,0 +1,123 @@
+{
+  "project_name": "Continuum",
+  "app_type": "marketing_site",
+  "theme": "light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) + Archetype 1 (Organic & Earthy)",
+  "brand_identity": {
+    "name": "Continuum",
+    "tagline": "Your digital footprint. Clear, calm, controlled.",
+    "emotional_promise": "Data shouldn't be scary. It is a simple, navigable continuum that you control.",
+    "vibe": "Editorial, bold, tactile, and calm"
+  },
+  "color_system": {
+    "backgrounds": {
+      "base": "#F7F7F5",
+      "surface": "#FFFFFF",
+      "surface_muted": "#EFEFED",
+      "overlay": "rgba(255, 255, 255, 0.4)"
+    },
+    "text": {
+      "primary": "#0A0A0A",
+      "secondary": "#5C5C59",
+      "inverse": "#F7F7F5"
+    },
+    "accents": {
+      "primary": "#1A44FF",
+      "primary_hover": "#0F2DB3",
+      "highlight": "#E05D3A"
+    },
+    "borders": {
+      "default": "rgba(10, 10, 10, 0.12)",
+      "focus": "#1A44FF"
+    }
+  },
+  "typography": {
+    "primary_font": "Cormorant Garamond",
+    "secondary_font": "Outfit",
+    "body_font": "Manrope",
+    "rules": {
+      "h1": "text-5xl md:text-6xl font-light tracking-tighter leading-none. Use Cormorant Garamond. Mix italicized words for editorial tension.",
+      "h2": "text-3xl md:text-4xl font-medium tracking-tight. Use Outfit.",
+      "h3": "text-xl md:text-2xl font-medium. Use Outfit.",
+      "body": "text-base leading-relaxed text-secondary. Use Manrope.",
+      "labels": "text-xs uppercase tracking-[0.2em] font-bold text-primary. Use Outfit."
+    }
+  },
+  "layout_spacing": {
+    "philosophy": "Generous spacing. Use 2-3x more padding than standard SaaS to create a calm, museum-like pacing.",
+    "section_padding": "py-24 md:py-32",
+    "grid_system": "Asymmetrical Bento (Tetris mode) for features. col-span-full for heroes, col-span-4/8 for staggered layouts.",
+    "container_edges": "Always use internal padding (p-8 or p-12) for bordered containers to prevent text collision."
+  },
+  "visual_enhancers": {
+    "surface_strategy": "The 'Tactile' Variant. Flat backgrounds with 1px solid black/12 borders. No soft generic shadows. Ensure sharp inner contrast.",
+    "textures": "Blend white crumpled paper texture (opacity 5-10%, mix-blend-multiply) over the base background to kill digital flatness.",
+    "motion": "Lenis smooth scrolling (if applicable). Slow, elegant editorial marquee for data types. Micro-interactions on cards (-translate-y-1).",
+    "glassmorphism": "Only for sticky nav: backdrop-blur-xl bg-[#F7F7F5]/80 with border-b border-black/10."
+  },
+  "media_assets": {
+    "hero_abstract": {
+      "url": "https://images.pexels.com/photos/18785204/pexels-photo-18785204.jpeg",
+      "description": "Calm water surface. Use as an abstract backdrop for the 'Continuum' visualization. Overlay with sharp UI data cards."
+    },
+    "background_texture": {
+      "url": "https://images.pexels.com/photos/28380286/pexels-photo-28380286.jpeg",
+      "description": "White crumpled paper. Use globally as a fixed background layer with low opacity to create a tactile editorial feel."
+    },
+    "data_art": {
+      "url": "https://images.pexels.com/photos/7307672/pexels-photo-7307672.jpeg",
+      "description": "Minimalist geometric shapes. Use in the 'Visual Showcase' section to abstractly represent data mapping."
+    },
+    "partner_logos": [
+      {
+        "url": "https://images.pexels.com/photos/26576975/pexels-photo-26576975.jpeg",
+        "description": "Favour Media logo on textured paper. Use in Social Proof section."
+      },
+      {
+        "url": "https://images.pexels.com/photos/27820542/pexels-photo-27820542.jpeg",
+        "description": "Spanish postal logo. Crop to icon. Use in Social Proof section."
+      }
+    ]
+  },
+  "key_sections": [
+    {
+      "name": "Header",
+      "strategy": "Crystal Glass sticky nav. Logo left, links center, 'Request a Demo' right. Use data-testid on links and buttons."
+    },
+    {
+      "name": "Hero",
+      "strategy": "Massive editorial H1 mixing Serif and italicized words. 'Your digital footprint, unraveled.' High negative space. Floating, abstracted data cards over the calm water image."
+    },
+    {
+      "name": "How It Works (Continuum)",
+      "strategy": "Staggered vertical layout. Step 1: Email in. Step 2: Digest. Step 3: Take control. Use clean flow diagrams."
+    },
+    {
+      "name": "Features (Bento Grid)",
+      "strategy": "Asymmetrical bento grid. Digestible visualization, metadata mapping, leak prevention. Mix text-heavy cells with purely visual data-art cells."
+    },
+    {
+      "name": "Visual Showcase",
+      "strategy": "Full width 'data made calm' showcase using the abstract geometric image as the anchor."
+    },
+    {
+      "name": "Social Proof",
+      "strategy": "Editorial Marquee (The Editorial Ribbon). Slow drift of partner logos and typographic data points."
+    },
+    {
+      "name": "FAQ",
+      "strategy": "Shadcn Accordion. Minimalist styling, 1px bottom borders, no backgrounds."
+    },
+    {
+      "name": "Footer & Capture",
+      "strategy": "Dark contrast shift (bg-[#0A0A0A] text-[#F7F7F5]). Large 'Request a Demo / Join Waitlist' form (Shadcn Input + Button) embedded directly in the footer."
+    }
+  ],
+  "component_rules": {
+    "html_tailwind": "Use pure HTML/Tailwind for Hero, Grids, and Marquee to maintain creative asymmetry.",
+    "shadcn": "Use Shadcn exclusively for interactive logic: Accordion (FAQ), Input/Form (Waitlist). Heavily customize to remove default Vercel-look. Strip border-radius to 0px or 4px.",
+    "icons": "Use lucide-react. Keep stroke-width light (1.5) to match editorial feel.",
+    "testing": "All interactive and key informational elements MUST have data-testid attributes (e.g., data-testid='waitlist-submit-button', data-testid='faq-accordion')."
+  },
+  "instructions_to_main_agent": "Strictly follow the color palette and typography pairs. Ensure Google Fonts (Cormorant Garamond, Outfit, Manrope) are imported. Apply the paper texture globally for warmth. Do not use generic Shadcn cards; build custom bordered divs. Build a custom data visualization aesthetic using simple geometric shapes (divs with varied widths, background colors) to represent 'digestible data'."
+}
