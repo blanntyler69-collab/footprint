@@ -28,11 +28,18 @@ Build a landing page for a software that visualizes a person's digital footprint
 - Backend `POST /api/demo-requests` (validates email) + `GET /api/demo-requests`; persists to MongoDB. API returns clean `id` (no ObjectId leak).
 - Verified: frontend 100% (CTAs scroll-to-form, validation toast, successful submit → success state + toast, FAQ accordion). Backend POST/GET working.
 
+## Implemented (2026-06-26 — Phase 2)
+- Footprint scan + dashboard with realistic SIMULATED data (deterministic per email): exposure score, breaches, linked accounts, data-broker listings, metadata trail, calm clean-up recommendations. Public scan (no login) + shareable /results/:id.
+- Auth: email/password (bcrypt + opaque session-token httpOnly cookie) AND Emergent Google login. Unified `users` collection with `role`. Seeded admin.
+- User dashboard (/dashboard) to run scans and view saved scans; protected routes.
+- Editable Pricing section (3 tiers) on landing.
+- Admin content editor (/admin, admin-only) to edit hero text, pricing tiers, and FAQ — saved to DB, live on site via GET/PUT /api/content.
+- Verified: backend 17/17 pytest, frontend 9/9 Playwright flows. No critical issues.
+
 ## Backlog
-- P1: Real email-analysis integration (the actual footprint scan) — APIs TBD (e.g., HaveIBeenPwned, data-broker opt-out, OAuth inbox metadata).
-- P1: Interactive "scan my email" demo / dashboard view of the visualization.
-- P2: Admin view for demo requests, email notifications on new request (Resend/SendGrid).
-- P2: Analytics, SEO/meta/OG tags, legal pages.
+- P1: Wire REAL data sources to replace simulation — HaveIBeenPwned (paid key), data-broker opt-out APIs, Gmail OAuth inbox metadata.
+- P2: Results page should re-fetch on login so the "Save my footprint" CTA hides (minor UX).
+- P2: Rate-limit/TTL anonymous scans; email notifications on new demo request (Resend); analytics, SEO/OG tags, legal pages.
 
 ## Next Tasks
-- Decide data sources for the real footprint scan and wire the dashboard.
+- Choose first real data source (recommend HaveIBeenPwned for breaches) and swap generate_footprint for live calls behind the same scan API.
