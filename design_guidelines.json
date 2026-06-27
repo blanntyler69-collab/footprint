@@ -1,123 +1,117 @@
 {
-  "project_name": "Continuum",
-  "app_type": "marketing_site",
-  "theme": "light",
-  "archetype": "Archetype 4 (Swiss & High-Contrast) + Archetype 1 (Organic & Earthy)",
-  "brand_identity": {
-    "name": "Continuum",
-    "tagline": "Your digital footprint. Clear, calm, controlled.",
-    "emotional_promise": "Data shouldn't be scary. It is a simple, navigable continuum that you control.",
-    "vibe": "Editorial, bold, tactile, and calm"
+  "theme_and_archetype": {
+    "theme": "light",
+    "archetype": "Hybrid of 4 (Swiss & High-Contrast) for clarity and 1 (Organic & Earthy) for calm",
+    "reasoning": "A privacy and security tool needs to convey authority and clarity (Swiss), but must also feel 'calm, not scary' to reduce cognitive load when showing potential vulnerabilities (Organic)."
   },
-  "color_system": {
-    "backgrounds": {
-      "base": "#F7F7F5",
+  "core_principles": [
+    "Clarity over complexity: Do not add unnecessary animations or decorative elements.",
+    "Progressive disclosure: Show the simplest view first (Overview Cards), allow drill-down into Timelines or Grouped Accounts.",
+    "Obvious next steps: Every page and view must answer 'What should I do next?' (e.g., Prioritized Action List).",
+    "Calm security: Avoid aggressive reds and harsh sirens; use Ember (#E05D3A) for risks and Electric Blue (#1A44FF) for actions in a structured, airy layout."
+  ],
+  "color_palette": {
+    "background": {
+      "page": "#F7F7F5",
       "surface": "#FFFFFF",
-      "surface_muted": "#EFEFED",
-      "overlay": "rgba(255, 255, 255, 0.4)"
+      "surface_hover": "#F0F0EE"
     },
     "text": {
       "primary": "#0A0A0A",
-      "secondary": "#5C5C59",
-      "inverse": "#F7F7F5"
+      "secondary": "#525252",
+      "tertiary": "#8A8A8A"
     },
-    "accents": {
+    "brand": {
       "primary": "#1A44FF",
-      "primary_hover": "#0F2DB3",
-      "highlight": "#E05D3A"
+      "primary_hover": "#1536CC",
+      "danger": "#E05D3A",
+      "danger_hover": "#C84B2B",
+      "success": "#4A7C59",
+      "neutral_accent": "#E2E2DF"
     },
-    "borders": {
-      "default": "rgba(10, 10, 10, 0.12)",
+    "border": {
+      "default": "#E2E2DF",
       "focus": "#1A44FF"
     }
   },
   "typography": {
-    "primary_font": "Cormorant Garamond",
-    "secondary_font": "Outfit",
-    "body_font": "Manrope",
-    "rules": {
-      "h1": "text-5xl md:text-6xl font-light tracking-tighter leading-none. Use Cormorant Garamond. Mix italicized words for editorial tension.",
-      "h2": "text-3xl md:text-4xl font-medium tracking-tight. Use Outfit.",
-      "h3": "text-xl md:text-2xl font-medium. Use Outfit.",
-      "body": "text-base leading-relaxed text-secondary. Use Manrope.",
-      "labels": "text-xs uppercase tracking-[0.2em] font-bold text-primary. Use Outfit."
+    "font_families": {
+      "marketing_display": "'Cormorant Garamond', serif",
+      "ui_headings": "'Outfit', sans-serif",
+      "body_and_data": "'Manrope', sans-serif"
+    },
+    "hierarchy": {
+      "h1_marketing": "text-5xl sm:text-6xl tracking-tight font-marketing_display text-primary-text",
+      "h1_app": "text-3xl font-semibold tracking-tight font-ui_headings text-primary-text",
+      "h2": "text-2xl font-medium tracking-tight font-ui_headings text-primary-text",
+      "h3": "text-lg font-medium font-ui_headings text-primary-text",
+      "body": "text-base font-body_and_data leading-relaxed text-secondary-text",
+      "data_label": "text-xs font-bold uppercase tracking-[0.05em] font-body_and_data text-tertiary-text"
     }
   },
-  "layout_spacing": {
-    "philosophy": "Generous spacing. Use 2-3x more padding than standard SaaS to create a calm, museum-like pacing.",
-    "section_padding": "py-24 md:py-32",
-    "grid_system": "Asymmetrical Bento (Tetris mode) for features. col-span-full for heroes, col-span-4/8 for staggered layouts.",
-    "container_edges": "Always use internal padding (p-8 or p-12) for bordered containers to prevent text collision."
+  "spacing_and_layout": {
+    "philosophy": "Airy and structured. Use generous padding (p-6, p-8) to separate data clusters, reducing cognitive load.",
+    "dashboard_grid": "Bento-style grid (grid-cols-1 md:grid-cols-12 gap-6) where the top-left quadrant holds the most critical summary.",
+    "max_width": "max-w-7xl mx-auto for the dashboard, max-w-5xl for dense report views.",
+    "borders": "Use 1px solid borders (border-[#E2E2DF]) rather than heavy drop shadows to create a crisp, 'paper document' feel."
   },
-  "visual_enhancers": {
-    "surface_strategy": "The 'Tactile' Variant. Flat backgrounds with 1px solid black/12 borders. No soft generic shadows. Ensure sharp inner contrast.",
-    "textures": "Blend white crumpled paper texture (opacity 5-10%, mix-blend-multiply) over the base background to kill digital flatness.",
-    "motion": "Lenis smooth scrolling (if applicable). Slow, elegant editorial marquee for data types. Micro-interactions on cards (-translate-y-1).",
-    "glassmorphism": "Only for sticky nav: backdrop-blur-xl bg-[#F7F7F5]/80 with border-b border-black/10."
+  "component_strategies": {
+    "view_switcher": {
+      "type": "Shadcn Tabs",
+      "customization": "Style as a segmented control or pill-based navigation. Ensure the active state uses background-surface with a subtle border, and text-primary.",
+      "usage": "Switch between: Overview, Timeline, Grouped Categories, Action List."
+    },
+    "cards": {
+      "style": "bg-white border border-[#E2E2DF] rounded-xl shadow-sm",
+      "internal_spacing": "p-6"
+    },
+    "buttons": {
+      "primary": "bg-[#1A44FF] text-white hover:bg-[#1536CC] rounded-md px-4 py-2 font-medium transition-colors",
+      "danger": "bg-[#E05D3A] text-white hover:bg-[#C84B2B] rounded-md px-4 py-2 font-medium transition-colors",
+      "outline": "border border-[#E2E2DF] text-[#0A0A0A] hover:bg-[#F7F7F5] rounded-md px-4 py-2 font-medium transition-colors"
+    },
+    "empty_states": {
+      "style": "flex flex-col items-center justify-center p-12 border border-dashed border-[#E2E2DF] rounded-xl bg-[#F7F7F5]/50",
+      "content": "Use a subtle, non-alarming Phosphor icon (e.g., magnifying glass or shield), clear heading ('No risks detected'), and an obvious next action ('Run a new scan')."
+    },
+    "loading_states": {
+      "style": "Skeleton loaders (animate-pulse bg-[#E2E2DF]/50) that mimic the exact shape of the data that will appear, preventing layout shift.",
+      "text": "Scanning metadata..."
+    },
+    "error_messages": {
+      "style": "Inline alerts or Shadcn Alert component with subtle background (bg-[#E05D3A]/10) and Ember border. Avoid modal popups for soft errors."
+    }
   },
-  "media_assets": {
-    "hero_abstract": {
-      "url": "https://images.pexels.com/photos/18785204/pexels-photo-18785204.jpeg",
-      "description": "Calm water surface. Use as an abstract backdrop for the 'Continuum' visualization. Overlay with sharp UI data cards."
-    },
-    "background_texture": {
-      "url": "https://images.pexels.com/photos/28380286/pexels-photo-28380286.jpeg",
-      "description": "White crumpled paper. Use globally as a fixed background layer with low opacity to create a tactile editorial feel."
-    },
-    "data_art": {
-      "url": "https://images.pexels.com/photos/7307672/pexels-photo-7307672.jpeg",
-      "description": "Minimalist geometric shapes. Use in the 'Visual Showcase' section to abstractly represent data mapping."
-    },
-    "partner_logos": [
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "style": "Regular or Duotone weight. Keep them crisp and professional. Avoid overly playful/chunky icons."
+  },
+  "motion": {
+    "rules": [
+      "No bounce or elastic physics.",
+      "Use simple opacity fades (duration-200 ease-in-out) for view switching.",
+      "Use subtle translate-y-1 for card hover states, keeping it professional."
+    ]
+  },
+  "media": {
+    "placeholder_images": [
       {
-        "url": "https://images.pexels.com/photos/26576975/pexels-photo-26576975.jpeg",
-        "description": "Favour Media logo on textured paper. Use in Social Proof section."
-      },
-      {
-        "url": "https://images.pexels.com/photos/27820542/pexels-photo-27820542.jpeg",
-        "description": "Spanish postal logo. Crop to icon. Use in Social Proof section."
+        "category": "marketing_hero_background",
+        "url": "https://images.unsplash.com/photo-1601662528567-526cd06f6582?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHNvZnQlMjBsaWdodCUyMHBhcGVyJTIwdGV4dHVyZXxlbnwwfHx8fDE3ODI1NzY1ODV8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Soft paper texture for a calm, editorial backdrop behind the hero text."
       }
     ]
   },
-  "key_sections": [
-    {
-      "name": "Header",
-      "strategy": "Crystal Glass sticky nav. Logo left, links center, 'Request a Demo' right. Use data-testid on links and buttons."
-    },
-    {
-      "name": "Hero",
-      "strategy": "Massive editorial H1 mixing Serif and italicized words. 'Your digital footprint, unraveled.' High negative space. Floating, abstracted data cards over the calm water image."
-    },
-    {
-      "name": "How It Works (Continuum)",
-      "strategy": "Staggered vertical layout. Step 1: Email in. Step 2: Digest. Step 3: Take control. Use clean flow diagrams."
-    },
-    {
-      "name": "Features (Bento Grid)",
-      "strategy": "Asymmetrical bento grid. Digestible visualization, metadata mapping, leak prevention. Mix text-heavy cells with purely visual data-art cells."
-    },
-    {
-      "name": "Visual Showcase",
-      "strategy": "Full width 'data made calm' showcase using the abstract geometric image as the anchor."
-    },
-    {
-      "name": "Social Proof",
-      "strategy": "Editorial Marquee (The Editorial Ribbon). Slow drift of partner logos and typographic data points."
-    },
-    {
-      "name": "FAQ",
-      "strategy": "Shadcn Accordion. Minimalist styling, 1px bottom borders, no backgrounds."
-    },
-    {
-      "name": "Footer & Capture",
-      "strategy": "Dark contrast shift (bg-[#0A0A0A] text-[#F7F7F5]). Large 'Request a Demo / Join Waitlist' form (Shadcn Input + Button) embedded directly in the footer."
-    }
-  ],
-  "component_rules": {
-    "html_tailwind": "Use pure HTML/Tailwind for Hero, Grids, and Marquee to maintain creative asymmetry.",
-    "shadcn": "Use Shadcn exclusively for interactive logic: Accordion (FAQ), Input/Form (Waitlist). Heavily customize to remove default Vercel-look. Strip border-radius to 0px or 4px.",
-    "icons": "Use lucide-react. Keep stroke-width light (1.5) to match editorial feel.",
-    "testing": "All interactive and key informational elements MUST have data-testid attributes (e.g., data-testid='waitlist-submit-button', data-testid='faq-accordion')."
+  "accessibility_and_testing": {
+    "testing_attributes": "All interactive and key informational elements MUST include a `data-testid` attribute. E.g., `data-testid=\"view-switcher-timeline\"` or `data-testid=\"scan-action-button\"`.",
+    "contrast": "Ensure #1A44FF and #E05D3A have sufficient contrast against #F7F7F5 and #FFFFFF (WCAG AA). Do not use pure transparent backgrounds for text-bearing overlays."
   },
-  "instructions_to_main_agent": "Strictly follow the color palette and typography pairs. Ensure Google Fonts (Cormorant Garamond, Outfit, Manrope) are imported. Apply the paper texture globally for warmth. Do not use generic Shadcn cards; build custom bordered divs. Build a custom data visualization aesthetic using simple geometric shapes (divs with varied widths, background colors) to represent 'digestible data'."
+  "instructions_to_main_agent": [
+    "NOTE: Only use .js files for React components, no .tsx files.",
+    "Install and use @phosphor-icons/react.",
+    "Ensure `data-testid` is added to all buttons, tabs, forms, and major layout containers.",
+    "Build the dashboard using Shadcn components (Tabs, Card, Button, Table, Badge), heavily customized to use 1px solid borders instead of deep shadows.",
+    "Implement a persisted state (localStorage or via DB) for the 'View Switcher' so users return to their preferred layout (e.g., Timeline vs Overview).",
+    "The admin content editor should have a clean, distraction-free layout using standard form primitives."
+  ]
 }

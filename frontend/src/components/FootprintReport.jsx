@@ -9,17 +9,8 @@ import {
   Clock,
   CheckCircle2,
 } from "lucide-react";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 16 },
-  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.05 } }),
-};
-
-function scoreColor(score) {
-  if (score >= 70) return "#E05D3A";
-  if (score >= 45) return "#C28B2B";
-  return "#1A44FF";
-}
+import { fadeUpFast as fadeUp } from "@/lib/motion";
+import { exposureColor } from "@/lib/footprint";
 
 const IMPACT_STYLE = {
   high: "bg-ember/10 text-ember border-ember/30",
